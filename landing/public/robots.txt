@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://www.adotsystems.tech/sitemap-index.xml
+Sitemap: https://www.adot-technologies.com/sitemap-index.xml

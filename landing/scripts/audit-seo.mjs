@@ -4,7 +4,7 @@ import path from 'node:path';
 
 // Run against the actual prerendered output, not component source strings.
 const root = path.resolve('dist/client');
-const origin = 'https://www.adotsystems.tech';
+const origin = 'https://www.adot-technologies.com';
 const decode = value => value.replace(/&(?:amp|quot|apos|lt|gt|#39);/g, entity => ({ '&amp;': '&', '&quot;': '"', '&apos;': "'", '&#39;': "'", '&lt;': '<', '&gt;': '>' })[entity]);
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key, decode(value)]));
 async function walk(directory) {
@@ -24,7 +24,7 @@ for (const [route, { html }] of pages) {
   const titlesOnPage = [...html.matchAll(/<title>([\s\S]*?)<\/title>/g)];
   assert.equal(titlesOnPage.length, 1, 'One title' + context);
   const title = decode(titlesOnPage[0][1]);
-  assert.ok(title.length > 15 && title.length < 110, 'Descriptive title' + context);
+  assert.ok(title.length > 15 && title.length <= 65, 'Title fits search results' + context);
   assert.ok(!titles.has(title), 'Unique title' + context); titles.add(title);
   const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map(match => attrs(match[0]));
   const description = meta.filter(item => item.name === 'description');
@@ -98,12 +98,14 @@ assert.equal([...sitemap.matchAll(/<lastmod>/g)].length, 3, 'Real article update
 assert.ok((await readFile(path.join(root, 'robots.txt'), 'utf8')).includes('Sitemap: ' + origin + '/sitemap-index.xml'));
 const notFound = await readFile(path.join(root, '404.html'), 'utf8');
 assert.ok(notFound.includes('content="noindex,follow"') && !notFound.includes('rel="canonical"'), '404 excluded');
-const redirects = await readFile(path.join(root, '_redirects'), 'utf8');
+// Vercel ignores Cloudflare's _redirects file, so check the routes the adapter actually emits.
+const { routes } = JSON.parse(await readFile('.vercel/output/config.json', 'utf8'));
+const redirects = routes.filter(route => route.status === 301 && route.headers?.Location);
 for (const slug of ['website-vs-mobile-app', 'erp-vs-custom-software']) {
-  assert.ok(redirects.includes(`/blog/${slug}-ethiopia/ /blog/${slug}-africa/ 301`), 'Regional migration redirect');
+  assert.ok(redirects.some(route => new RegExp(route.src).test(`/blog/${slug}-ethiopia/`) && route.headers.Location === `/blog/${slug}-africa/`), 'Regional migration redirect: ' + slug);
 }
 for (const slug of ['top-5-trends-shaping-web-development-in-2024', 'how-to-create-a-winning-business-plan-for-startups', 'a-clearer-brief-a-better-first-conversation']) {
-  assert.ok(!pages.has(`/blog/${slug}/`) && !redirects.includes(slug), 'Unrelated retired article remains absent');
+  assert.ok(!pages.has(`/blog/${slug}/`) && !redirects.some(route => route.src.includes(slug)), 'Unrelated retired article remains absent');
 }
 // The original artwork must survive; only delivery is optimized.
 assert.ok((await stat('src/assets/images/office.png')).size > 1_000_000);

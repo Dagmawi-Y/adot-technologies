@@ -4,7 +4,7 @@
 
 Use **Adot Technologies** as the company name and **Adot** as its short name. The owner confirmed that “Adot Systems” and “Adot Tech” are search targets, not alternate company names. Do not put them in `alternateName`, rename business profiles to match them, or make near-duplicate pages for these queries.
 
-The canonical website is https://www.adotsystems.tech/. The company is based at City Point Hub, 22 Mazoria, Addis Ababa, Ethiopia. Company facts live in `src/data/site.ts`.
+The canonical website is https://www.adot-technologies.com/ (since 29 December 2026). `adotsystems.tech` was the previous primary domain and permanently redirects here; keep it registered and redirecting. The company is based at City Point Hub, 22 Mazoria, Addis Ababa, Ethiopia. Company facts live in `src/data/site.ts`.
 
 | Query group | Examples | Primary destination |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ Run `pnpm check`, `pnpm test`, `pnpm build`, and `pnpm audit:seo` before publish
 
 ## Search engine setup
 
-Google's domain property `adotsystems.tech` was already verified on 30 October 2026. The sitemap at https://www.adotsystems.tech/sitemap-index.xml was submitted and its detail page reported “Sitemap index processed successfully.” The initial “Couldn't fetch” status cleared during processing. Processing a sitemap does not guarantee indexing or ranking; inspect its discovered pages and indexing report after Google crawls the updated site.
+Before the domain change, Google's domain property `adotsystems.tech` was already verified on 30 October 2026. The sitemap at https://www.adotsystems.tech/sitemap-index.xml was submitted and its detail page reported “Sitemap index processed successfully.” The initial “Couldn't fetch” status cleared during processing. Processing a sitemap does not guarantee indexing or ranking; inspect its discovered pages and indexing report after Google crawls the updated site.
 
 Use URL Inspection for the homepage, About page, and priority service/project pages. Check the selected canonical, live fetch, and indexability. Request indexing after meaningful published changes. Do not repeatedly submit unchanged pages.
 
