@@ -7,7 +7,7 @@ export const serviceLabels: Record<string, string> = {
   'app-development': 'App Development', 'custom-software': 'Custom Software', other: 'Something else',
 };
 const maxBodyBytes = 24_000;
-const errorMessage = 'We couldn’t send your enquiry. Your details are still here. Please try again or email contact@adotsystems.tech.';
+const errorMessage = 'We couldn’t send your enquiry. Your details are still here. Please try again or email contact@adot-technologies.com.';
 const clean = (value: unknown) => typeof value === 'string' ? value.trim() : '';
 const isEmail = (value: string) => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value) && !/[\r\n]/.test(value);
 
@@ -45,7 +45,7 @@ export async function handleContact(request: Request, env: ContactEnv, send: typ
     if (wantsJSON) return Response.json({ ok, message, ...(fields ? { fields } : {}) }, { status, headers });
     const title = ok ? 'Thanks for getting in touch.' : 'Your enquiry needs another try.';
     // Only constant messages reach this HTML response. Visitor input is never interpolated.
-    return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Adot Technologies</title><meta name="robots" content="noindex"></head><body><main><h1>${title}</h1><p>${message}</p><p><a href="/contact/">Back to contact</a></p><p>If something went wrong, use your browser’s Back button to restore your form.</p><p><a href="mailto:contact@adotsystems.tech">contact@adotsystems.tech</a></p><p><a href="/">Adot Technologies home</a></p></main></body></html>`, { status, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } });
+    return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Adot Technologies</title><meta name="robots" content="noindex"></head><body><main><h1>${title}</h1><p>${message}</p><p><a href="/contact/">Back to contact</a></p><p>If something went wrong, use your browser’s Back button to restore your form.</p><p><a href="mailto:contact@adot-technologies.com">contact@adot-technologies.com</a></p><p><a href="/">Adot Technologies home</a></p></main></body></html>`, { status, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } });
   };
   if (request.method !== 'POST') return reply(405, 'Please use the contact form to send your enquiry.');
   const origin = request.headers.get('origin');
@@ -73,7 +73,7 @@ export async function handleContact(request: Request, env: ContactEnv, send: typ
     const response = await send('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': key },
-      body: JSON.stringify({ from: `Adot Technologies <${env.CONTACT_FROM_EMAIL}>`, to: ['contact@adotsystems.tech'], reply_to: email, subject: `New enquiry: ${serviceLabels[service]}`, text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nCompany: ${company || 'Not provided'}\nService: ${serviceLabels[service]}\n\n${message}` }),
+      body: JSON.stringify({ from: `Adot Technologies <${env.CONTACT_FROM_EMAIL}>`, to: ['contact@adot-technologies.com'], reply_to: email, subject: `New enquiry: ${serviceLabels[service]}`, text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nCompany: ${company || 'Not provided'}\nService: ${serviceLabels[service]}\n\n${message}` }),
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) return reply(502, errorMessage);

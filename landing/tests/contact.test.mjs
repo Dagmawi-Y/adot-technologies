@@ -11,7 +11,7 @@ test('valid submissions reach the configured recipient with reply-to and stable 
   for (let i=0; i<2; i++) assert.equal((await handleContact(request(), env, send)).status, 200);
   assert.equal(calls[0].url, 'https://api.resend.com/emails');
   const payload = JSON.parse(calls[0].init.body);
-  assert.deepEqual(payload.to, ['contact@adotsystems.tech']);
+  assert.deepEqual(payload.to, ['contact@adot-technologies.com']);
   assert.equal(payload.reply_to, valid.email);
   assert.equal(calls[0].init.headers['Idempotency-Key'], calls[1].init.headers['Idempotency-Key']);
   assert.ok(payload.text.includes(valid.message));

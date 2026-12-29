@@ -4,7 +4,7 @@ export const site = {
   tagline: 'Powering Bold Dreams.',
   description: 'Adot Technologies is a software company in Addis Ababa, Ethiopia. We build websites, mobile apps, and custom software for businesses across Africa.',
   url: 'https://www.adot-technologies.com',
-  email: 'contact@adotsystems.tech',
+  email: 'contact@adot-technologies.com',
   phone: '+251 94 843 5765',
   phoneHref: '+251948435765',
   secondPhone: '+251 93 746 6731',
