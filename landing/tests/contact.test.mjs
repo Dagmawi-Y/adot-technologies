@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { handleContact } from '../src/lib/contact.ts';
 const valid = { name: 'A visitor', email: 'visitor@example.com', phone: '', company: 'Example', service: 'web-development', message: 'We would like to discuss a website.', requestId: '123e4567-e89b-42d3-a456-426614174000', website: '' };
 const env = { RESEND_API_KEY: 'test-only-key', CONTACT_FROM_EMAIL: 'website@example.com' };
-function request(data = valid, extras = {}) { return new Request('https://www.adotsystems.tech/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: 'https://www.adotsystems.tech', ...extras }, body: JSON.stringify(data) }); }
+function request(data = valid, extras = {}) { return new Request('https://www.adot-technologies.com/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: 'https://www.adot-technologies.com', ...extras }, body: JSON.stringify(data) }); }
 const noSend = async () => { throw new Error('Should not contact provider'); };
 test('valid submissions reach the configured recipient with reply-to and stable retry keys', async () => {
   const calls = [];
@@ -40,14 +40,14 @@ test('provider errors, network errors, and missing acceptance IDs never report s
   }
 });
 test('malformed JSON and oversized bodies are rejected', async () => {
-  const bad = new Request('https://www.adotsystems.tech/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:'{'});
+  const bad = new Request('https://www.adot-technologies.com/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:'{'});
   assert.equal((await handleContact(bad,env,noSend)).status,400);
   assert.equal((await handleContact(request({...valid,message:'a'.repeat(25000)}),env,noSend)).status,413);
 });
 test('ordinary HTML form submissions work without JavaScript', async () => {
   const body=new URLSearchParams({...valid,requestId:''});
-  const req=new Request('https://www.adotsystems.tech/api/contact',{method:'POST',body});
+  const req=new Request('https://www.adot-technologies.com/api/contact',{method:'POST',body});
   const response=await handleContact(req,env,async()=>Response.json({id:'id'}));
   assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/text\/html/);assert.match(await response.text(),/Thanks for getting in touch/);
 });
-test('GET does not send email', async () => { const response=await handleContact(new Request('https://www.adotsystems.tech/api/contact'),env,noSend); assert.equal(response.status,405); });
+test('GET does not send email', async () => { const response=await handleContact(new Request('https://www.adot-technologies.com/api/contact'),env,noSend); assert.equal(response.status,405); });

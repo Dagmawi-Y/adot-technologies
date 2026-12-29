@@ -16,8 +16,13 @@ const articleDates = Object.fromEntries(readdirSync(new URL('./src/content/artic
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.adotsystems.tech',
+  site: 'https://www.adot-technologies.com',
   trailingSlash: 'always',
+  // Served by the Vercel adapter as permanent redirects from the retired Ethiopia guides.
+  redirects: {
+    '/blog/website-vs-mobile-app-ethiopia/': { status: 301, destination: '/blog/website-vs-mobile-app-africa/' },
+    '/blog/erp-vs-custom-software-ethiopia/': { status: 301, destination: '/blog/erp-vs-custom-software-africa/' },
+  },
   adapter: vercel(),
   integrations: [react(), sitemap({
     filter: page => !/^\/(?:404(?:\.html|\/)?|api\/)/.test(new URL(page).pathname),

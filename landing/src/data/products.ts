@@ -1,7 +1,7 @@
 // Product identities and scope from Adot's published product pages, reviewed 28 October 2026.
 export const products = [
   {
-    id: 'adot-erp', title: 'Adot ERP', seoTitle: 'Adot ERP: Business Management Software in Ethiopia',
+    id: 'adot-erp', title: 'Adot ERP', seoTitle: 'Adot ERP: Business Software in Ethiopia',
     description: 'Explore Adot ERP for accounting, inventory, and HR workflows in Ethiopian businesses. Discuss your operations and request a demonstration from Adot Technologies.',
     intro: 'Business management software designed around the everyday operations of Ethiopian businesses.',
     image: '/images/erp.webp', imageAlt: 'Adot ERP interface from the product portfolio',
@@ -16,7 +16,7 @@ export const products = [
     action: 'Request an ERP demonstration', service: 'custom-software',
   },
   {
-    id: 'youthopia', title: 'Youthopia', seoTitle: 'Youthopia: Learning & Entertainment for Children',
+    id: 'youthopia', title: 'Youthopia', seoTitle: 'Youthopia: Learning & Fun for Children',
     description: 'Meet Youthopia, Adot’s children’s media platform combining education and entertainment. Contact the team about its learning content, direction, and availability.',
     intro: 'A children’s media platform bringing education and entertainment together.',
     image: '/images/generated/mentoring.jpg', imageAlt: 'Illustration of a mentoring conversation over a notebook',

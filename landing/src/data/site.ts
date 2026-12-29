@@ -3,7 +3,7 @@ export const site = {
   shortName: 'Adot',
   tagline: 'Powering Bold Dreams.',
   description: 'Adot Technologies is a software company in Addis Ababa, Ethiopia. We build websites, mobile apps, and custom software for businesses across Africa.',
-  url: 'https://www.adotsystems.tech',
+  url: 'https://www.adot-technologies.com',
   email: 'contact@adotsystems.tech',
   phone: '+251 94 843 5765',
   phoneHref: '+251948435765',
@@ -16,7 +16,7 @@ export const site = {
   hours: { days: 'Monday–Saturday', opens: '08:30', closes: '17:30', label: '8:30am–5:30pm', timezone: 'EAT (UTC+3)' },
 };
 
-// Names and roles published at https://www.adotsystems.tech/about.
+// Names and roles published at https://www.adot-technologies.com/about/.
 export const team = [
   { name: 'Dagmawi Yohannes', role: 'Founder & CEO', image: '/images/dagmawi.png' },
   { name: 'Redeat Ephrem', role: 'Co-founder & CPO', image: '/images/redeat.png' },
